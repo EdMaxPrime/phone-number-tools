@@ -79,9 +79,9 @@ public class Main {
             }
         }
         try (CSVPrinter printer = new CSVPrinter(new FileWriter(path), CSVFormat.EXCEL)) {
-            printer.printRecord("CustomerId", "username", "phone1", "phone2", "phoneStandardized", "validationResult", "isInternational");
+            printer.printRecord("CustomerId", "username", "clientId", "phone1", "phone2", "phoneStandardized", "validationResult", "isInternational");
             for(Customer c : customers) {
-                printer.printRecord(c.id, c.username, c.phone1, c.phone2, c.phoneStandardized, c.validationResult, c.isInternational);
+                printer.printRecord(c.id, c.username, c.clientId, c.phone1, c.phone2, c.phoneStandardized, c.validationResult, c.isInternational);
             }
         } catch (IOException e) {
             e.printStackTrace();
@@ -119,6 +119,8 @@ public class Main {
                     customer.phone1 = r.get("phone1");
                 if(r.isSet("phone2"))
                     customer.phone2 = r.get("phone2");
+                if(r.isSet("clientId"))
+                    customer.clientId = Integer.valueOf(r.get("clientId"));
 
                 try {
                     Phonenumber.PhoneNumber phoneNumber = phoneUtil.parse(r.get("phone1").replaceAll("\\D", ""), "US");
@@ -145,6 +147,10 @@ public class Main {
         return customers;
     }
 
+    /**
+     * Parse command line arguments and orchestrate validation / output.
+     * @param args
+     */
     public static void main(String[] args) {
         if (args.length < 3) {
             System.out.println("""
